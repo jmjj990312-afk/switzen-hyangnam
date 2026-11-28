@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>향남역 그로브 스위첸 | 계약금 5% · 중도금 60% 무이자</title>
+<meta name="description" content="933세대 · 초·중·고 약 500m · 풍경공원 바로 연결 · 상담 1844-0974">
+<meta name="theme-color" content="#103a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="향남역 그로브 스위첸 | 계약금 5% · 중도금 60% 무이자">
+<meta property="og:description" content="933세대 · 초·중·고 약 500m · 풍경공원 바로 연결 · 상담 1844-0974">
+<meta property="og:image" content="https://hyangnamyeok.bunyangnice.com/img/event_sms.jpg">
+<meta property="og:url" content="https://hyangnamyeok.bunyangnice.com/event.html">
+<style>
+  html,body{margin:0;padding:0;background:#103a2e;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+  .wrap{max-width:600px;margin:0 auto}
+  .poster{position:relative;line-height:0}
+  .poster img{width:100%;height:auto;display:block}
+  .hot{position:absolute;display:block;border-radius:12px;-webkit-tap-highlight-color:rgba(255,255,255,.25)}
+  .hot:active{background:rgba(255,255,255,.18)}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 16px 28px}
+  .btns a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;font-size:18px;font-weight:800;text-decoration:none}
+  .call{grid-column:1 / -1;background:#d4b87c;color:#061a14}
+  .sub{background:transparent;color:#fff;border:2px solid #d4b87c}
+</style>
+<script>
+/* ===== 설정값 (여기만 바꾸면 됩니다) ===== */
+var SITE_NAME  = '향남역 그로브 스위첸';
+var SMS_TO     = '01049208250';   // 휴대폰 예약 문자를 받을 번호
+var CALL       = '1844-0974';     // 대표전화
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAUaC2tDLqr1THfkJeQOnX4KuIbCnMbqxwAjS_quZsodhsENY6_nGNzDAfTTJpV0g3/exec';  // PC 예약 → 휴대폰 문자 알림 (Apps Script 웹앱 주소)
+var META_PIXEL_ID = '1820643902461467';           // 메타 픽셀(데이터 세트) ID 숫자. 비워두면 픽셀 꺼짐
+/* ======================================== */
+
+/* 메타 픽셀: 페이지 방문(PageView), 예약 신청(Lead), 전화 버튼(Contact)만 알림. 이름·연락처는 보내지 않음 */
+if(META_PIXEL_ID){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',META_PIXEL_ID);fbq('track','PageView');
+}
+function px(ev,data){if(window.fbq){try{fbq('track',ev,data||{});}catch(_){}}}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="tel:"]');
+  if(a)px('Contact',{content_name:SITE_NAME});
+});
+
+var TYPES=['71','84A','84B','84C','84D','107A','107B','147P'];
+function formHTML(k){
+  var chips=TYPES.map(function(t){return '<label><input type="checkbox" name="type" value="'+t+'"><span>'+t+'</span></label>';}).join('');
+  return ''+
+  '<div class="field"><label for="n'+k+'">이름 <em class="req">* 필수</em></label><input type="text" id="n'+k+'" name="uname" autocomplete="name" placeholder="성함"></div>'+
+  '<div class="field"><label for="t'+k+'">연락처 <em class="req">* 필수</em></label><input type="tel" id="t'+k+'" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>'+
+  '<div class="row2">'+
+    '<div class="field"><label for="d'+k+'">방문 희망일</label><input type="date" id="d'+k+'" name="vdate"></div>'+
+    '<div class="field"><label for="h'+k+'">시간</label><select id="h'+k+'" name="vtime"><option value="">선택</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></div>'+
+  '</div>'+
+  '<div class="field"><span class="lb">관심평형 (복수 선택)</span><div class="chips">'+chips+'</div></div>'+
+  '<div class="field"><label for="q'+k+'">문의내용 (선택)</label><textarea id="q'+k+'" name="memo" placeholder="궁금하신 내용을 남겨주세요"></textarea></div>'+
+  '<div class="hp" aria-hidden="true"><label>홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'+
+  '<div class="agree"><input type="checkbox" id="a'+k+'" name="agree"><label for="a'+k+'">개인정보 수집·이용에 동의합니다. (필수)</label> <button type="button" class="openPriv">보기</button></div>'+
+  '<p class="msg" role="alert"></p>'+
+  '<button type="submit" class="btn gold sbtn">방문예약 신청하기</button>';
+}
+
+function isMobile(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);}
+function isIOS(){return /iPhone|iPad|iPod/i.test(navigator.userAgent);}
+function smsLink(body){return 'sms:'+SMS_TO+(isIOS()?'&':'?')+'body='+encodeURIComponent(body);}
+
+document.querySelectorAll('.rform').forEach(function(f){
+  var k=f.getAttribute('data-k');
+  f.innerHTML=formHTML(k);
+  var el=f.elements, m=f.querySelector('.msg');
+  el.tel.addEventListener('input',function(){
+    var v=el.tel.value.replace(/[^0-9]/g,'').slice(0,11);
+    el.tel.value=v.length<4?v:v.length<8?v.slice(0,3)+'-'+v.slice(3):v.slice(0,3)+'-'+v.slice(3,v.length-4)+'-'+v.slice(-4);
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(el.website.value){return;}
+    var name=el.uname.value.trim(), tel=el.tel.value.trim(), date=el.vdate.value, time=el.vtime.value, memo=el.memo.value.trim();
+    var types=Array.prototype.filter.call(f.querySelectorAll('input[name=type]'),function(x){return x.checked;}).map(function(x){return x.value;}).join(', ');
+    if(!name){m.textContent='이름을 입력해 주세요.';el.uname.focus();return;}
+    if(tel.replace(/[^0-9]/g,'').length<10){m.textContent='연락처를 정확히 입력해 주세요.';el.tel.focus();return;}
+    if(!el.agree.checked){m.textContent='개인정보 수집·이용에 동의해 주세요.';return;}
+    m.textContent='';
+    var body='['+SITE_NAME+' 방문예약]\n이름: '+name+'\n연락처: '+tel+(date?'\n방문일: '+date:'')+(time?'\n시간: '+time:'')+(types?'\n관심평형: '+types:'')+(memo?'\n문의: '+memo:'');
+    px('Lead',{content_name:SITE_NAME,content_category:isMobile()?'mobile_sms':'pc_form'});
+    if(isMobile()){
+      var go=smsLink(body);
+      setTimeout(function(){location.href=go;},window.fbq?300:0);
+      m.style.color='#2e7d32';m.textContent='문자 앱에서 전송 버튼을 눌러주시면 접수됩니다.';
+      setTimeout(function(){f.reset();m.textContent='';m.style.color='';},4000);
+      return;
+    }
+    if(!SCRIPT_URL){m.innerHTML='대표전화 <b>'+CALL+'</b>로 연락 주시면 바로 예약해 드립니다.';return;}
+    var btn=f.querySelector('.sbtn');btn.disabled=true;m.style.color='#555';m.textContent='접수 중입니다...';
+    var siteTxt=SITE_NAME+' (PC)'+(types?' / 관심 '+types:'')+(memo?' / 문의 '+memo:'');
+    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({name:name,tel:tel,date:date,time:time,type:types,msg:memo,site:siteTxt})})
+      .then(function(){m.textContent='';m.style.color='';f.reset();openPop('done');})
+      .catch(function(){m.style.color='';m.innerHTML='잠시 접수가 되지 않습니다. 대표전화 <b>'+CALL+'</b>로 전화 주세요.';})
+      .finally(function(){btn.disabled=false;});
+  });
+});
+
+/* 평형 카드 → 평면 탭 열기 */
+document.querySelectorAll('a.type[data-go]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var b=document.querySelector('.tabs button[data-p="'+a.getAttribute('data-go')+'"]');
+    if(b)b.click();
+  });
+});
+
+/* 카톡·전화 후 뒤로가기 하면 홈페이지로 돌아오기 */
+var KAKAO='https://open.kakao.com/o/sFBiVQWi';
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="https://open.kakao.com"]');
+  if(!a)return;
+  px('Contact',{content_name:SITE_NAME,content_category:'kakao'});
+  if(!isMobile())return;            // PC는 새 탭으로 열림
+  e.preventDefault();
+  try{history.replaceState({y:window.scrollY},'');history.pushState({back:1},'',location.pathname+location.search+'#kakao');}catch(_){}
+  setTimeout(function(){location.href=KAKAO;},window.fbq?300:0);
+});
+window.addEventListener('pageshow',function(e){ if(location.hash==='#kakao'){try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}} });
+
+
+/* 팝업 */
+function openPop(id){var p=document.getElementById(id);p.classList.add('on');var b=p.querySelector('.ok');if(b)b.focus();}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.classList.contains('openPriv')){openPop('priv');}
+  if(t.getAttribute('data-close')){document.getElementById(t.getAttribute('data-close')).classList.remove('on');}
+  if(t.classList.contains('pop')){t.classList.remove('on');}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.pop.on').forEach(function(p){p.classList.remove('on');});});
+
+/* 탭 */
+document.querySelectorAll('.tabs').forEach(function(tb){
+  tb.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      tb.querySelectorAll('button').forEach(function(x){x.classList.remove('on');document.getElementById(x.getAttribute('data-p')).classList.remove('on');});
+      b.classList.add('on');document.getElementById(b.getAttribute('data-p')).classList.add('on');
+    });
+  });
+});
+
+/* 이미지 저장·드래그 막기 (손가락 확대는 가능) */
+document.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault();});
+document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault();});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="poster">
+    <img src="img/event_sms.jpg" width="1000" height="1850" alt="향남역 그로브 스위첸 | 계약금 5% · 중도금 60% 무이자">
+    <a class="hot" href="tel:18440974" aria-label="전화 상담 1844-0974" style="left:28.00%;top:86.92%;width:44.00%;height:5.73%"></a>
+    <a class="hot" href="https://hyangnamyeok.bunyangnice.com/" target="_blank" rel="noopener" aria-label="홈페이지 열기" style="left:8.85%;top:94.70%;width:42.40%;height:3.24%"></a>
+    <a class="hot" href="https://naver.me/xB70Elqs" target="_blank" rel="noopener" aria-label="네이버 방문예약 열기" style="left:53.55%;top:94.70%;width:37.60%;height:3.24%"></a>
+  </div>
+  <div class="btns">
+    <a class="call" href="tel:18440974">📞 지금 전화 상담 1844-0974</a>
+    <a class="sub" href="https://hyangnamyeok.bunyangnice.com/" target="_blank" rel="noopener">🏠 홈페이지</a>
+    <a class="sub" href="https://naver.me/xB70Elqs" target="_blank" rel="noopener">📅 네이버 방문예약</a>
+  </div>
+</div>
+</body>
+</html>

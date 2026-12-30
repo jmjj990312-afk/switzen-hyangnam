@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스위첸 보내기</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17553f">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#bacee0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#191919;word-break:keep-all}
+header{position:sticky;top:0;background:#17553f;padding:14px 16px 16px;z-index:1}
+header>div,main{max-width:460px;margin:0 auto}
+h1{margin:0 0 12px;color:#fff;font-size:18px}
+button{display:block;width:100%;border:0;border-radius:12px;font-family:inherit;font-size:20px;font-weight:700;line-height:1.2;cursor:pointer}
+#kakao{background:#fee500;color:#191919;padding:19px}
+.row{display:flex;gap:8px;margin-top:8px}
+.row button{background:#fff;color:#17553f;font-size:16px;padding:14px}
+button:focus-visible{outline:3px solid #d5a845;outline-offset:2px}
+#msg{color:#fff;font-size:15px;line-height:1.5;margin:10px 0 0;min-height:23px}
+main{padding:18px 16px 40px}
+main p{margin:0 0 8px;font-size:14px;color:#33475a}
+pre{margin:0 0 8px;background:#fee500;border-radius:12px;padding:14px;font-family:inherit;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+img{display:block;width:100%;height:auto;border-radius:12px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>향남역 그로브 스위첸 안내 보내기</h1>
+<button id="kakao">카톡으로 보내기</button>
+<div class="row"><button id="sms">문자로 보내기</button><button id="copy">문구 복사</button></div>
+<p id="msg" role="status"></p>
+</div></header>
+<main>
+<p>고객에게 이렇게 보입니다</p>
+<pre id="t">🌈 향남역 그로브 스위첸
+
+❤️KCC건설 스위첸 933세대
+❤️계약금 5% · 중도금 60% 무이자
+
+■ 프리미엄
+▪ 71㎡ 4억 7,030만원 (5층 이상, 49세대뿐)
+▪ 84㎡ 5억 5천만원대 (A·B·C·D)
+▪ 107㎡ · 147㎡P 향남에 드문 대형
+▪ 골프 스튜디오 · 피트니스 · 사우나 · 작은도서관
+
+■ 입지 환경
+▪ 초·중·고 약 500m 통학권
+▪ 약 43,298㎡ 풍경공원 바로 연결
+▪ 공원 따라 약 5.65km 산책 코스
+
+■ 부담 없는 조건
+▪ 비규제지역 · 거주의무 없음
+▪ 재당첨제한 없음 · 전매제한 6개월
+▪ 입주 2029년 6월
+
+■ 지금이 기회입니다
+좋은 동·호수는 먼저 보시는 분께!
+
+🔗 홈페이지
+https://hyangnamyeok.bunyangnice.com/switzen.html
+
+📞 방문예약 / 장영철 팀장
+대표전화 1844-0974</pre>
+<img src="thumb_card.jpg" width="1200" height="630" alt="장영철 팀장 명함">
+</main>
+<script>
+var T=document.getElementById('t').textContent, M=document.getElementById('msg'), U=navigator.userAgent;
+var mobile=/Android|iPhone|iPad/i.test(U), $=function(i){return document.getElementById(i)};
+function say(s){M.textContent=s}
+function copy(ok){
+  function old(){var a=document.createElement('textarea');a.value=T;document.body.appendChild(a);a.select();
+    var r=document.execCommand('copy');a.remove();say(r?ok:'복사가 안 됐습니다. 아래 문구를 길게 눌러 복사해 주세요.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T).then(function(){say(ok)},old);else old();
+}
+$('kakao').onclick=function(){
+  if(/KAKAOTALK/i.test(U)&&!navigator.share){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
+  if(mobile&&navigator.share){
+    navigator.share({text:T}).then(function(){say('')},function(e){if(e.name!=='AbortError')copy('복사됐습니다. 카톡 대화창에 붙여넣으세요.')});
+  }else copy('복사됐습니다. 카톡 대화창에서 Ctrl+V 후 전송하세요.');
+};
+$('sms').onclick=function(){
+  if(!mobile){say('문자 보내기는 휴대폰에서 쓸 수 있습니다.');return}
+  location.href='sms:'+(/iPhone|iPad/i.test(U)?'&':'?')+'body='+encodeURIComponent(T);
+};
+$('copy').onclick=function(){copy('복사됐습니다. 대화창에 붙여넣으세요.')};
+</script>
+</body>
+</html>
